@@ -24,9 +24,20 @@ class Nodes extends JsNodeAdapter{
  getInvoke(n,k,args){return k==='getChild'?this.getChild(n,args[0]):null}
 }
 const adapter=new Nodes()
-export function query(nodes,canon=new Map()){
+export function query(nodes,canon=new Map(),sourceId=0){
  const tree=new Map(nodes.map(n=>[n.id,{...n,children:[]}]))
  for(let n of tree.values()){const p=tree.get(n.pid);if(p){n.parent=p;p.children.push(n)}}
- const results=new Map()
- return (t,fast)=>{const key=String(fast)+t;if(!canon.has(t))canon.set(t,Selector.parse(t).value);if(!results.has(key))results.set(key,adapter.querySelector(tree.get(0),canon.get(t),new MatchOptions(fast)));return results.get(key)}
+ const results=new Map(),start=tree.get(sourceId)
+ if(!start)throw Error('Missing query source')
+ return (t,fast)=>{
+   const key=String(fast)+t
+   if(!canon.has(t))canon.set(t,Selector.parse(t).value)
+   if(!results.has(key)){
+     const selector=canon.get(t), options=new MatchOptions(fast)
+     const base=selector.isMatchRoot?tree.get(0):start
+     const self=adapter.match(base,selector,options)
+     results.set(key,self??(selector.isMatchRoot?null:adapter.querySelector(base,selector,options)))
+   }
+   return results.get(key)
+ }
 }

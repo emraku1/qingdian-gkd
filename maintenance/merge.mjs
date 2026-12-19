@@ -1,3 +1,4 @@
+import {useWechatEventSources} from './wechat.mjs'
 import {articleMenus} from './articles.mjs'
 import {addPhotoRules,adaptWeibo} from './photos.mjs'
 import {adapt} from './adapt.mjs'
@@ -218,6 +219,7 @@ adapt(s,update,protect)
 addPhotoRules(s,update,protect)
 adaptWeibo(s,update,protect)
 articleMenus(s,update,protect)
+useWechatEventSources(s)
 put('gkd.json',s);put('gkd.version.json',{id:s.id,version:s.version});put('mapping.json',summary)
 console.log({apps:s.apps.length,groups:s.apps.flatMap(a=>a.groups).length,records:summary.length,selectors:cache.size})
 

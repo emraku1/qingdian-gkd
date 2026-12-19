@@ -78,6 +78,7 @@ node('compat.mjs')
 if(changed||process.env.FULL_TEST==='true'){
  node('fetch-cases.mjs',stage)
  node('validate.mjs',stage)
+ node('event-checks.mjs',stage)
  execFileSync(process.execPath,['validate.mjs',stage],{env:{...process.env,MODEL_FAST:'1'},stdio:'inherit'})
  if(eligible.length){
   const {testUpdates}=await import('./new-samples.mjs')
@@ -97,5 +98,3 @@ const file='last-check.json'
 if(changed||!fs.existsSync(file)||read(file).month!==month){
  put(file,{month,version:changed?next.version:current.version,upstream:{ai:lock.ai.version,ao:lock.ao.version},checks:read('build/validation.json')},2)
 }
-
-
