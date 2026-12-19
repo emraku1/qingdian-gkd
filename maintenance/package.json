@@ -1,0 +1,17 @@
+{
+  "name": "gkd-maintainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node validate.mjs && node compat.mjs",
+    "maintain": "node maintain.mjs",
+    "test": "node --test policy.test.mjs"
+  },
+  "dependencies": {
+    "@gkd-kit/selector": "0.6.1",
+    "fflate": "0.8.4",
+    "json5": "2.2.3",
+    "selmid": "npm:@gkd-kit/selector@0.5.23",
+    "selold": "npm:@gkd-kit/selector@0.5.22"
+  }
+}

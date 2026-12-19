@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "com.google.android.gm",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照7个，例13255698。"
+  },
+  {
+    "id": "com.instagram.android",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照6个，例12798562。"
+  },
+  {
+    "id": "com.gotokeep.keep",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照1个，例13761641。"
+  },
+  {
+    "id": "com.gotokeep.keep",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例12706115。"
+  },
+  {
+    "id": "com.gotokeep.keep",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例12706111。"
+  },
+  {
+    "id": "com.tencent.mobileqq",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "与小程序13通过scopeKeys关联，连同13保留。 共同快照2个，例13093155。"
+  },
+  {
+    "id": "com.tencent.mobileqq",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列32个正例。 共同快照7个，例17009847。"
+  },
+  {
+    "id": "com.tencent.mobileqq",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列14个正例。 共同快照6个，例21947672。"
+  },
+  {
+    "id": "com.tencent.mobileqq",
+    "ai": 13,
+    "ao": 13,
+    "prefer": "ao",
+    "reason": "同一小程序场景跨开屏和全屏类别，保留与QQ开屏0关联的一套。 共同快照3个，例12877215。"
+  },
+  {
+    "id": "com.tencent.mobileqq",
+    "ai": 24,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "聊天页样本全部并入奥怪局部广告。 共同快照3个，例14183188。"
+  },
+  {
+    "id": "com.taptap",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照5个，例12840903。"
+  },
+  {
+    "id": "cn.wps.moffice_eng",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照4个，例12505350。"
+  },
+  {
+    "id": "cn.wps.moffice_eng",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照4个，例13259097。"
+  },
+  {
+    "id": "cn.wps.moffice_eng",
+    "ai": 5,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例13513911。"
+  },
+  {
+    "id": "cn.wps.moffice_eng",
+    "ai": 6,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照5个，例13804525。"
+  },
+  {
+    "id": "com.twitter.android",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "新增com.x.android.main.MainActivity；包含屏蔽账号的分支需单独限制。 共同快照8个，例12798795。"
+  },
+  {
+    "id": "com.google.android.youtube",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "只比较跳过视频插播广告，赞助商面板在同一快照存在独立操作。 共同快照3个，例13797491。"
+  },
+  {
+    "id": "com.google.android.youtube",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "广告面板关闭与跳过视频是两个动作，保留奥怪两种面板布局。 共同快照3个，例13797491。"
+  },
+  {
+    "id": "com.google.android.youtube",
+    "ai": 3,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照4个，例13797512。"
+  },
+  {
+    "id": "com.google.android.youtube",
+    "ai": 8,
+    "ao": 8,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例23787178。"
+  },
+  {
+    "id": "com.google.android.youtube",
+    "ai": 9,
+    "ao": 9,
+    "prefer": "ao",
+    "reason": "两者均为播放器浮层的更多菜单及关闭。奥怪5是mealbar关闭按钮，不应丢弃。 共同快照2个，例23790199。"
+  },
+  {
+    "id": "com.alicloud.databox",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列4个正例。 共同快照1个，例14235204。"
+  },
+  {
+    "id": "com.alicloud.databox",
+    "ai": 6,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例15158788。"
+  },
+  {
+    "id": "com.alicloud.databox",
+    "ai": 7,
+    "ao": 7,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例15433289。"
+  },
+  {
+    "id": "com.baidu.BaiduMap",
+    "ai": 10,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列4个正例。 共同快照1个，例22616256。"
+  },
+  {
+    "id": "com.baidu.BaiduMap",
+    "ai": 11,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列4个正例。 共同快照3个，例22656085。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列19个正例。 共同快照16个，例16595137。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13060892。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 9,
+    "ao": 9,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照5个，例13168383。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 10,
+    "ao": 10,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照6个，例16622395。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 11,
+    "ao": 11,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照4个，例16595234。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 13,
+    "ao": 13,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例14586847。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 14,
+    "ao": 14,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照4个，例14630806。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 15,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "奥怪2合入7个样本，另一个16632851也是奥怪10悬浮广告样本。 共同快照7个，例16595124。"
+  },
+  {
+    "id": "com.baidu.tieba",
+    "ai": 16,
+    "ao": 16,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照3个，例16914357。"
+  },
+  {
+    "id": "com.baidu.netdisk",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "增加相册推广的专用关闭条件；旧Navigate页样本可另留。 共同快照5个，例12642505。"
+  },
+  {
+    "id": "com.baidu.netdisk",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列3个正例。 共同快照1个，例20414230。"
+  },
+  {
+    "id": "com.baidu.netdisk",
+    "ai": 12,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列3个正例。 共同快照1个，例14278618。"
+  },
+  {
+    "id": "tv.danmaku.bili",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例12700222。"
+  },
+  {
+    "id": "tv.danmaku.bili",
+    "ai": 7,
+    "ao": 7,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照4个，例12892611。"
+  },
+  {
+    "id": "tv.danmaku.bili",
+    "ai": 8,
+    "ao": 8,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照9个，例13200549。"
+  },
+  {
+    "id": "tv.danmaku.bili",
+    "ai": 10,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "首页、搜索、详情页卡片归到同一分段规则。与会员弹窗及完善信息无关。 共同快照20个，例14083540。"
+  },
+  {
+    "id": "tv.danmaku.bili",
+    "ai": 14,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "搜索场景全部样本被覆盖。 共同快照5个，例17269053。"
+  },
+  {
+    "id": "tv.danmaku.bili",
+    "ai": 15,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "详情页推广与首页、搜索分支共用关闭流程。 共同快照21个，例17675629。"
+  },
+  {
+    "id": "com.cainiao.wireless",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列4个正例。 共同快照9个，例16118156。"
+  },
+  {
+    "id": "com.cainiao.wireless",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一广告场景有交集，优先奥怪较新的规则。 共同快照3个，例15879126。"
+  },
+  {
+    "id": "com.zmzx.college.search",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "双方各有独有SDK样本，建议以奥怪为主，另保留旧版未重叠分支。 共同快照5个，例12867751。"
+  },
+  {
+    "id": "com.zmzx.college.search",
+    "ai": 12,
+    "ao": 10,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列11个正例。 共同快照2个，例15902162。"
+  },
+  {
+    "id": "com.alibaba.android.rimet",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13325125。"
+  },
+  {
+    "id": "air.tv.douyu.android",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照7个，例13948990。"
+  },
+  {
+    "id": "me.ele",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照9个，例12650238。"
+  },
+  {
+    "id": "me.ele",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照10个，例12726709。"
+  },
+  {
+    "id": "me.ele",
+    "ai": 5,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13205301。"
+  },
+  {
+    "id": "me.ele",
+    "ai": 6,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13295007。"
+  },
+  {
+    "id": "me.ele",
+    "ai": 7,
+    "ao": 7,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例13710588。"
+  },
+  {
+    "id": "com.autonavi.minimap",
+    "ai": 13,
+    "ao": 13,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照4个，例14715295。"
+  },
+  {
+    "id": "com.autonavi.minimap",
+    "ai": 14,
+    "ao": 12,
+    "prefer": "ao",
+    "reason": "同一广告场景有交集，优先奥怪较新的规则。 共同快照3个，例14800704。"
+  },
+  {
+    "id": "com.rytong.hnair",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例12846381。"
+  },
+  {
+    "id": "com.umetrip.android.msky.app",
+    "ai": 11,
+    "ao": 11,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照1个，例12783264。"
+  },
+  {
+    "id": "com.umetrip.android.msky.app",
+    "ai": 12,
+    "ao": 8,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照1个，例24706615。"
+  },
+  {
+    "id": "com.duowan.kiwi",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照6个，例12901045。"
+  },
+  {
+    "id": "com.duowan.kiwi",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13625453。"
+  },
+  {
+    "id": "com.bankcomm.Bankcomm",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例15046998。"
+  },
+  {
+    "id": "com.ss.android.article.news",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例13762123。"
+  },
+  {
+    "id": "com.ss.android.article.news",
+    "ai": 11,
+    "ao": 11,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照9个，例12679280。"
+  },
+  {
+    "id": "com.ss.android.article.news",
+    "ai": 12,
+    "ao": 12,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照8个，例12836272。"
+  },
+  {
+    "id": "com.ss.android.article.news",
+    "ai": 13,
+    "ao": 13,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例12706699。"
+  },
+  {
+    "id": "com.ss.android.article.news",
+    "ai": 15,
+    "ao": 15,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13828331。"
+  },
+  {
+    "id": "com.ss.android.article.news",
+    "ai": 18,
+    "ao": 16,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照2个，例15314921。"
+  },
+  {
+    "id": "com.jingdong.app.mall",
+    "ai": 1,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列11个正例。 共同快照1个，例14731003。"
+  },
+  {
+    "id": "com.jingdong.app.mall",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一广告场景有交集，优先奥怪较新的规则。 共同快照5个，例12642270。"
+  },
+  {
+    "id": "com.jingdong.app.mall",
+    "ai": 5,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "奥怪同时覆盖购物车及加入购物车弹窗，旧版独有的关闭页面通用条件需谨慎。 共同快照9个，例13165721。"
+  },
+  {
+    "id": "com.jingdong.app.mall",
+    "ai": 6,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列7个正例。 共同快照6个，例13258973。"
+  },
+  {
+    "id": "com.jingdong.app.mall",
+    "ai": 11,
+    "ao": 11,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13191146。"
+  },
+  {
+    "id": "com.jingdong.app.mall",
+    "ai": 12,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列14个正例。 共同快照1个，例13446362。"
+  },
+  {
+    "id": "com.jingdong.app.mall",
+    "ai": 13,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列14个正例。 共同快照1个，例15047243。"
+  },
+  {
+    "id": "com.coolapk.market",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "同一广告场景有交集，优先奥怪较新的规则。 共同快照13个，例19004644。"
+  },
+  {
+    "id": "com.coolapk.market",
+    "ai": 4,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照2个，例16448265。"
+  },
+  {
+    "id": "com.coolapk.market",
+    "ai": 5,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照1个，例19643150。"
+  },
+  {
+    "id": "com.kugou.android",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照4个，例12775410。"
+  },
+  {
+    "id": "com.kugou.android",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ai",
+    "reason": "旧版另覆盖广告文字限定的ImageButton。 共同快照9个，例16434752。"
+  },
+  {
+    "id": "com.kugou.android",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "奥怪VIP第3条校验会员已过期及退出页面文字，比无文本WebView结构定位更明确。 共同快照3个，例13548005。"
+  },
+  {
+    "id": "com.kugou.android",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例14722104。"
+  },
+  {
+    "id": "com.kugou.android",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例14722457。"
+  },
+  {
+    "id": "com.kugou.android",
+    "ai": 5,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例17004903。"
+  },
+  {
+    "id": "com.kugou.android",
+    "ai": 6,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例18071067。"
+  },
+  {
+    "id": "com.smile.gifmaker",
+    "ai": 10,
+    "ao": 10,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照3个，例12708649。"
+  },
+  {
+    "id": "com.smile.gifmaker",
+    "ai": 11,
+    "ao": 11,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例12708671。"
+  },
+  {
+    "id": "com.smile.gifmaker",
+    "ai": 14,
+    "ao": 14,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例15629334。"
+  },
+  {
+    "id": "com.xiaomi.smarthome",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照1个，例12639658。"
+  },
+  {
+    "id": "com.maxhom.weibu",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ai",
+    "reason": "旧版的广告结构限定更窄；奥怪3还覆盖旧版4中立即下载分支，保留AI4。 共同快照6个，例13377607。"
+  },
+  {
+    "id": "com.xunmeng.pinduoduo",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列6个正例。 共同快照23个，例13625441。"
+  },
+  {
+    "id": "com.xunmeng.pinduoduo",
+    "ai": 6,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照3个，例12642058。"
+  },
+  {
+    "id": "com.xunmeng.pinduoduo",
+    "ai": 8,
+    "ao": 8,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例14549415。"
+  },
+  {
+    "id": "com.xunmeng.pinduoduo",
+    "ai": 10,
+    "ao": 10,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例13446291。"
+  },
+  {
+    "id": "com.xunmeng.pinduoduo",
+    "ai": 12,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列24个正例。 共同快照5个，例13927594。"
+  },
+  {
+    "id": "com.xunmeng.pinduoduo",
+    "ai": 19,
+    "ao": 19,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例14964851。"
+  },
+  {
+    "id": "com.intsig.camscanner",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例12668813。"
+  },
+  {
+    "id": "com.intsig.camscanner",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例16761285。"
+  },
+  {
+    "id": "com.taobao.taobao",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列21个正例。 共同快照13个，例12648734。"
+  },
+  {
+    "id": "com.taobao.taobao",
+    "ai": 2,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列8个正例。 共同快照2个，例13197877。"
+  },
+  {
+    "id": "com.taobao.taobao",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列7个正例。 共同快照3个，例13521702。"
+  },
+  {
+    "id": "com.taobao.taobao",
+    "ai": 16,
+    "ao": 16,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照3个，例13691864。"
+  },
+  {
+    "id": "com.taobao.taobao",
+    "ai": 21,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "支付后推荐已合并到奥怪1。旧版另有WXActivity规则23923991，若保留则仅留此独有分支。 共同快照2个，例14155537。"
+  },
+  {
+    "id": "com.duokan.phone.remotecontroller",
+    "ai": 5,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例22451785。"
+  },
+  {
+    "id": "com.netease.cloudmusic",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列3个正例。 共同快照11个，例13859634。"
+  },
+  {
+    "id": "com.netease.cloudmusic",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ai",
+    "reason": "播放页、搜索页相同，旧版多主页面v_close样本23982125。 共同快照2个，例15282417。"
+  },
+  {
+    "id": "com.netease.cloudmusic",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照13个，例13804534。"
+  },
+  {
+    "id": "com.netease.cloudmusic",
+    "ai": 5,
+    "ao": 5,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照12个，例13189055。"
+  },
+  {
+    "id": "com.netease.cloudmusic",
+    "ai": 16,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列11个正例。 共同快照3个，例16357208。"
+  },
+  {
+    "id": "com.weico.international",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列4个正例。 共同快照7个，例12857202。"
+  },
+  {
+    "id": "com.tencent.mm",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "第三步限定直接关闭等精确文字，规避28927197。原版仍含坐标及反馈，建议改用已核验的无反馈组。 共同快照23个，例13000395。"
+  },
+  {
+    "id": "com.tencent.mm",
+    "ai": 10,
+    "ao": 10,
+    "prefer": "ao",
+    "reason": "奥怪10合并小程序开屏和弹窗，保留后应防止14在开屏有跳过时同时匹配。 共同快照4个，例12785183。"
+  },
+  {
+    "id": "com.tencent.mm",
+    "ai": 25,
+    "ao": 21,
+    "prefer": "ao",
+    "reason": "奥怪21合并推荐阅读与视频，包含反馈、屏蔽公众号等后续动作。 共同快照1个，例14392392。"
+  },
+  {
+    "id": "com.tencent.mm",
+    "ai": 28,
+    "ao": 21,
+    "prefer": "ao",
+    "reason": "视频推荐的后续步骤也是偏好反馈。 共同快照3个，例14436176。"
+  },
+  {
+    "id": "com.tencent.mm",
+    "ai": 31,
+    "ao": 21,
+    "prefer": "ao",
+    "reason": "推荐阅读已被奥怪21合入。 共同快照3个，例14548701。"
+  },
+  {
+    "id": "com.tencent.mm",
+    "ai": 35,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "奥怪样本较全，但原版可能提交不感兴趣、与我无关，建议改用已验证feedbackIcon与关闭此广告分支。 共同快照13个，例12642232。"
+  },
+  {
+    "id": "com.tencent.mm",
+    "ai": 37,
+    "ao": 10,
+    "prefer": "ao",
+    "reason": "奥怪10涵盖小程序弹窗及开屏。 共同快照3个，例13459614。"
+  },
+  {
+    "id": "com.miui.securityadd",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例13914659。"
+  },
+  {
+    "id": "com.taobao.idlefish",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列3个正例。 共同快照4个，例14551046。"
+  },
+  {
+    "id": "com.max.xiaoheihe",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例14914139。"
+  },
+  {
+    "id": "com.miui.player",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "同一广告场景有交集，优先奥怪较新的规则。 共同快照2个，例17783777。"
+  },
+  {
+    "id": "com.miui.player",
+    "ai": 5,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列4个正例。 共同快照1个，例13623503。"
+  },
+  {
+    "id": "com.miui.player",
+    "ai": 13,
+    "ao": 11,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照2个，例16773614。"
+  },
+  {
+    "id": "com.miui.player",
+    "ai": 14,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例20420265。"
+  },
+  {
+    "id": "com.xiaomi.market",
+    "ai": 9,
+    "ao": 9,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13197334。"
+  },
+  {
+    "id": "com.xiaomi.market",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ai",
+    "reason": "同在FloatWebActivity关闭弹窗，旧版另覆盖HomeFloatWebActivity和desc关闭。"
+  },
+  {
+    "id": "com.miui.cloudservice",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ai",
+    "reason": "相同云存储弹窗，AI另含广告专页ad_popup_close_iv。 共同快照1个，例12847374。"
+  },
+  {
+    "id": "com.mi.health",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例13537836。"
+  },
+  {
+    "id": "com.xuexiaoyi.xxy",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列5个正例。 共同快照14个，例13068836。"
+  },
+  {
+    "id": "com.yitong.mbank.psbc",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例12755516。"
+  },
+  {
+    "id": "com.yitong.mbank.psbc",
+    "ai": 3,
+    "ao": 1,
+    "prefer": "ai",
+    "reason": "同页同按钮，完整id与vid等价，旧版有快照13797314。"
+  },
+  {
+    "id": "com.unionpay",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例13070564。"
+  },
+  {
+    "id": "com.unionpay",
+    "ai": 9,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照1个，例14586427。"
+  },
+  {
+    "id": "com.unionpay",
+    "ai": 13,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照1个，例13440341。"
+  },
+  {
+    "id": "com.unionpay",
+    "ai": 15,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照1个，例13848688。"
+  },
+  {
+    "id": "com.eg.android.AlipayGphone",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ao",
+    "reason": "小组件精确匹配，AI4另有样本已并入奥怪16。 共同快照2个，例13327349。"
+  },
+  {
+    "id": "com.eg.android.AlipayGphone",
+    "ai": 4,
+    "ao": 16,
+    "prefer": "ao",
+    "reason": "旧版近期不再提醒分支与奥怪16重复，奥怪4覆盖设置小组件。奥怪4与16彼此仍需去重。 共同快照4个，例16427922。"
+  },
+  {
+    "id": "com.eg.android.AlipayGphone",
+    "ai": 13,
+    "ao": 16,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列10个正例。 共同快照5个，例14034152。"
+  },
+  {
+    "id": "com.eg.android.AlipayGphone",
+    "ai": 16,
+    "ao": 13,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照3个，例14546044。"
+  },
+  {
+    "id": "com.eg.android.AlipayGphone",
+    "ai": 19,
+    "ao": 15,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照4个，例14787644。"
+  },
+  {
+    "id": "com.zhihu.android",
+    "ai": 6,
+    "ao": 6,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照26个，例13849671。"
+  },
+  {
+    "id": "com.zhihu.android",
+    "ai": 12,
+    "ao": 11,
+    "prefer": "ai",
+    "reason": "旧版保留3条相同关闭ID且逐条限定页面，另有创作中心样本14955183。 共同快照3个，例12707676。"
+  },
+  {
+    "id": "com.zhihu.android",
+    "ai": 13,
+    "ao": 15,
+    "prefer": "ao",
+    "reason": "旧版搜索栏上方广告并入奥怪15，其余两个分支并入18。 共同快照1个，例14156887。"
+  },
+  {
+    "id": "com.zhihu.android",
+    "ai": 13,
+    "ao": 18,
+    "prefer": "ao",
+    "reason": "旧版评论和答主推荐并入奥怪18，另有评论满意度提示。 共同快照2个，例20711018。"
+  },
+  {
+    "id": "com.zhihu.android",
+    "ai": 14,
+    "ao": 14,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列7个正例。 共同快照9个，例14220104。"
+  },
+  {
+    "id": "com.zhihu.android",
+    "ai": 15,
+    "ao": 15,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照4个，例14296251。"
+  },
+  {
+    "id": "com.miui.systemAdSolution",
+    "ai": 2,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "仅专用no_interest按钮，旧版还提交广告密集原因，须注意偏好反馈。 共同快照2个，例13227328。"
+  },
+  {
+    "id": "com.ct.client",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列4个正例。 共同快照2个，例12819676。"
+  },
+  {
+    "id": "com.ct.client",
+    "ai": 4,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列5个正例。 共同快照1个，例12913804。"
+  },
+  {
+    "id": "com.ct.client",
+    "ai": 7,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列5个正例。 共同快照1个，例15137220。"
+  },
+  {
+    "id": "com.icbc",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例13330431。"
+  },
+  {
+    "id": "com.icbc",
+    "ai": 3,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例22616307。"
+  },
+  {
+    "id": "com.chinamworld.main",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照1个，例20649291。"
+  },
+  {
+    "id": "com.sinovatech.unicom.ui",
+    "ai": 3,
+    "ao": 3,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照4个，例14504242。"
+  },
+  {
+    "id": "com.sinovatech.unicom.ui",
+    "ai": 4,
+    "ao": 4,
+    "prefer": "ai",
+    "reason": "旧版另覆盖home_drag_view_close按钮。 共同快照1个，例13930543。"
+  },
+  {
+    "id": "com.android.bankabc",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ai",
+    "reason": "跳过判断额外限制尺寸并用matchRoot，仍需注意银行页面。 共同快照2个，例14179162。"
+  },
+  {
+    "id": "com.greenpoint.android.mc10086.activity",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照1个，例12662361。"
+  },
+  {
+    "id": "com.greenpoint.android.mc10086.activity",
+    "ai": 12,
+    "ao": 12,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照3个，例12662265。"
+  },
+  {
+    "id": "com.chinamworld.bocmbci",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列2个正例。 共同快照2个，例17691747。"
+  },
+  {
+    "id": "com.android.thememanager",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ai",
+    "reason": "旧版多ThemeResourceProxyTabActivity及样本15286330。 共同快照1个，例13215038。"
+  },
+  {
+    "id": "com.xyhui",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ai",
+    "reason": "旧版独有14个样本，含腾讯、快手、美数等，奥怪独有分支宜分开补充。 共同快照11个，例13259183。"
+  },
+  {
+    "id": "com.tencent.qqmusic",
+    "ai": 1,
+    "ao": 1,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照13个，例13985169。"
+  },
+  {
+    "id": "com.tencent.qqmusic",
+    "ai": 2,
+    "ao": 2,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照20个，例13115121。"
+  },
+  {
+    "id": "com.tencent.qqmusic",
+    "ai": 9,
+    "ao": 9,
+    "prefer": "ao",
+    "reason": "同一场景且样本一致，保留更新较晚的一套。 共同快照2个，例15010210。"
+  },
+  {
+    "id": "com.tencent.androidqqmail",
+    "ai": 0,
+    "ao": 0,
+    "prefer": "ao",
+    "reason": "旧版正例均见于奥怪，奥怪另列1个正例。 共同快照8个，例12842757。"
+  }
+]

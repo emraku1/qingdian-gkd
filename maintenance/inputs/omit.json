@@ -1,0 +1,23 @@
+[
+  {"src":"ai","id":"com.gotokeep.keep","key":5,"reason":"会替用户选择暂不开启通知权限。"},
+  {"src":"ai","id":"com.mfcloudcalculate.networkdisk","key":5,"reason":"会关闭相册自动备份设置提示。"},
+  {"src":"ai","id":"com.baidu.netdisk","key":13,"reason":"会连续选择暂不开启安全备份。"},
+  {"src":"ai","id":"com.chinamobile.mcloud","key":4,"reason":"会替用户选择暂不设置自动备份。"},
+  {"src":"ai","id":"com.alcidae.smarthome","key":1,"reason":"会勾选首页通知不再提醒并关闭通知。"},
+  {"src":"ai","id":"com.xunmeng.pinduoduo","key":19,"reason":"会替用户取消开启个性化推荐的隐私选择。"},
+  {"src":"ai","id":"com.taobao.taobao","key":16,"reason":"唯一规则允许点击“暂不升级，继续付款”。"},
+  {"src":"ai","id":"com.eg.android.AlipayGphone","key":0,"dropKeys":[2],"reason":"该分支直接点击“暂不升级，继续付款”。"},
+  {"src":"ai","id":"com.eg.android.AlipayGphone","key":17,"dropKeys":[0],"reason":"该分支会改变免密支付复选框的勾选状态。"},
+  {"src":"ai","id":"com.eg.android.AlipayGphone","key":23,"reason":"唯一规则直接点击“放弃升级，直接付款”。"},
+  {"src":"ai","id":"com.twitter.android","key":1,"dropKeys":[10],"reason":"该分支同时接受屏蔽账号和普通广告反馈。"},
+  {"src":"ai","id":"com.twitter.android","key":2,"reason":"该组打开菜单后会选择并确认屏蔽用户。"},
+  {"src":"ai","id":"com.zhihu.android","key":6,"dropKeys":[90],"reason":"该分支可能点击“屏蔽作者”。"},
+  {"src":"ao","id":"cn.wps.moffice_eng","key":4,"reason":"会操作WPS云服务开通协议及对话框确认按钮。"},
+  {"src":"ao","id":"com.xunmeng.pinduoduo","key":19,"reason":"会替用户取消开启个性化推荐的隐私选择。"},
+  {"src":"ao","id":"com.xunmeng.pinduoduo","key":20,"reason":"会跳过登录提现流程中的页面。"},
+  {"src":"ao","id":"com.taobao.taobao","key":16,"reason":"唯一规则允许点击“暂不升级，继续付款”。"},
+  {"src":"ao","id":"com.twitter.android","key":1,"dropKeys":[10,11],"reason":"两个分支均允许屏蔽账号，包含英文和繁体选项。"},
+  {"src":"ao","id":"com.twitter.android","key":2,"reason":"会替用户选择“保留更少相关广告”，涉及个性化广告隐私偏好。"},
+  {"src":"ao","id":"com.zhihu.android","key":6,"dropKeys":[90],"reason":"该分支可能点击“屏蔽作者”。"},
+  {"src":"ao","id":"com.ct.client","key":1,"reason":"会跳过软件安装或更新后首次启动的用户引导。"}
+]
