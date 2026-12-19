@@ -50,7 +50,7 @@
     "targets": [
       85
     ],
-    "optional": true,
+    "optional": false,
     "step": false,
     "kind": "微信"
   },
@@ -58,7 +58,7 @@
     "targets": [
       88
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -66,7 +66,7 @@
     "targets": [
       87
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -184,7 +184,7 @@
     "targets": [
       91
     ],
-    "optional": true,
+    "optional": false,
     "step": false,
     "kind": "微信"
   },
@@ -224,7 +224,7 @@
     "targets": [
       633
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -768,7 +768,7 @@
     "targets": [
       93
     ],
-    "optional": true,
+    "optional": false,
     "step": false,
     "kind": "微信"
   },
@@ -776,7 +776,7 @@
     "targets": [
       98
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -784,7 +784,7 @@
     "targets": [
       98
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -822,7 +822,7 @@
     "targets": [
       191
     ],
-    "optional": true,
+    "optional": false,
     "step": false,
     "kind": "微信"
   },
@@ -950,10 +950,11 @@
     "kind": "开屏"
   },
   "14633366": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      227
+    ],
+    "step": true
   },
   "14647413": {
     "targets": [
@@ -1096,12 +1097,8 @@
     "kind": "原订阅开屏反例"
   },
   "15061424": {
-    "targets": [
-      242
-    ],
-    "optional": true,
-    "step": true,
-    "kind": "微信"
+    "kind": "文章已反馈",
+    "targets": []
   },
   "15092772": {
     "targets": [
@@ -1124,34 +1121,39 @@
     "kind": "微信"
   },
   "15198413": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      70
+    ],
+    "step": false
   },
   "15198422": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      74
+    ],
+    "step": true
   },
   "15198455": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      90
+    ],
+    "step": false
   },
   "15198459": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      94
+    ],
+    "step": true
   },
   "15198461": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      94
+    ],
+    "step": true
   },
   "15198464": {
     "targets": [],
@@ -1355,7 +1357,7 @@
     "targets": [
       360
     ],
-    "optional": true,
+    "optional": false,
     "step": false,
     "kind": "微信"
   },
@@ -1363,7 +1365,7 @@
     "targets": [
       365
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -1371,7 +1373,7 @@
     "targets": [
       365
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -1398,22 +1400,25 @@
     "kind": "微信"
   },
   "16798658": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      264
+    ],
+    "step": true
   },
   "16798661": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      264
+    ],
+    "step": true
   },
   "16798663": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      260
+    ],
+    "step": false
   },
   "16825082": {
     "targets": [
@@ -1528,10 +1533,11 @@
     "kind": "应用内广告"
   },
   "17276697": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      128
+    ],
+    "step": false
   },
   "17426322": {
     "targets": [
@@ -1690,10 +1696,11 @@
     "kind": "范围外"
   },
   "18108538": {
-    "targets": [],
-    "optional": false,
-    "step": false,
-    "kind": "微信"
+    "kind": "公众号无ID广告",
+    "targets": [
+      90
+    ],
+    "step": true
   },
   "18108931": {
     "targets": [
@@ -1765,7 +1772,7 @@
     "targets": [
       76
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -1773,7 +1780,7 @@
     "targets": [
       146
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -1781,7 +1788,7 @@
     "targets": [
       176
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -1795,7 +1802,7 @@
     "targets": [
       569
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },
@@ -1803,7 +1810,7 @@
     "targets": [
       154
     ],
-    "optional": true,
+    "optional": false,
     "step": true,
     "kind": "微信"
   },

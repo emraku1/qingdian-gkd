@@ -18,8 +18,11 @@ for(const app of [...s.apps,{id:'ALL',groups:s.globalGroups}]){
   assert(g.rules.length&&typeof g.enable==='boolean')
   if(app.id!=='ALL')assert(s.categories.some(c=>g.name.startsWith(c.name)),app.name+' '+g.name)
   const keys=g.rules.map(r=>r.key)
+  const scope=(g.scopeKeys??[]).map(k=>app.groups.find(t=>t.key===k))
+  assert(scope.every(Boolean),'unresolved group')
+  const refs=[...keys,...scope.flatMap(t=>t.rules.map(r=>r.key))]
   for(const o of [g,...g.rules]){
-   for(const k of [o.actionCdKey,o.actionMaximumKey,...o.preKeys??[]])if(k!=null)assert(keys.includes(k),app.id+' '+g.key+' missing '+k)
+   for(const k of [o.actionCdKey,o.actionMaximumKey,...o.preKeys??[]])if(k!=null)assert(refs.includes(k),app.id+' '+g.key+' missing '+k)
    for(const f of ['matches','anyMatches','excludeMatches','excludeAllMatches','activityIds','excludeActivityIds','preKeys','scopeKeys'])if(o[f]!=null)assert(Array.isArray(o[f]))
   }
   for(const r of g.rules){
@@ -88,3 +91,39 @@ console.log(stats)
 for(const t of log.filter(t=>!['ok','quiet'].includes(t.state)))console.log(t.sid,t.id,t.expected.targets,JSON.stringify(t.hits))
 
 assert(!stats.unexpected&&!stats.overlap&&!stats.miss,'Review unexpected matches, overlaps or misses before release')
+
+// Replay saved stages, including pauses from the observed menu transitions.
+// No device input is dispatched here. GKD binds preKeys within the group and its scopeKeys.
+const wx=s.apps.find(a=>a.id==='com.tencent.mm')
+const paths=[
+ [[16796725,403,0,0],[16796729,403,20,155]],
+ [[15198413,403,0,0],[15198422,403,20,155]],
+ [[16796663,403,0,0],[16796666,404,25,178],[16796674,404,50,314]],
+ [[12642232,403,0,0],[12642234,404,25,178],[12642238,404,50,314]],
+ [[15198455,403,0,0],[15198459,404,25,178],[15198461,404,50,314]],
+ [[16798663,403,0,0],[16798661,404,25,178],[16798658,404,50,314]],
+ [[28844017,401,6,0],[28844016,401,5,79],[28844015,401,7,128]]
+]
+function sequence(steps,feedback=true){
+ let last
+ const count=new Map(),time=new Map()
+ for(const [id,group,key,at] of steps){
+  const g=wx.groups.find(x=>x.key===group),r=g.rules.find(x=>x.key===key)
+  if(!g.enable||(!feedback&&group===404))return false
+  if(!log.find(x=>x.sid===String(id))?.hits.some(([gk,rk])=>gk===group&&rk===key))return false
+  if(r.preKeys&&(!last||![group,...g.scopeKeys??[]].includes(last.group)||!r.preKeys.includes(last.key)))return false
+  const cd=group+'/'+(r.actionCdKey??g.actionCdKey??key)
+  const max=group+'/'+(r.actionMaximumKey??g.actionMaximumKey??key)
+  if(at-(time.get(cd)??-Infinity)<(r.actionCd??g.actionCd??1000))return false
+  if((count.get(max)??0)>=(r.actionMaximum??g.actionMaximum??Infinity))return false
+  count.set(max,(count.get(max)??0)+1);time.set(cd,at);last={group,key}
+ }
+ return true
+}
+for(const path of paths)assert(sequence(path),JSON.stringify(path))
+assert(sequence(paths[0],false))
+assert(!sequence(paths[2],false))
+assert(!sequence(paths[2].slice(1)))
+assert(!sequence([paths[2][0],paths[2][2]]))
+assert(!sequence([[16796725,403,0,0],[16796729,404,25,155]]))
+console.log('WeChat sequence checks: direct, feedback, separate cooldowns and vetoes passed')
