@@ -16,3 +16,10 @@ https://cdn.jsdelivr.net/gh/emraku1/qingdian-gkd/gkd.json
 
 本文件为个人使用的规则整合版。2026-12-19的v5以[轻点v4](https://github.com/emraku1/qingdian-gkd/tree/7af5a5a)、[AIsouler v406](https://github.com/AIsouler/GKD_subscription/tree/v406)和[aoguai v89](https://github.com/aoguai/subscription/tree/v89)为基础，按应用和场景选择规则，修改了分组、标识、前置条件、更新提示排除项与默认开关。微信使用单独适配的规则。没有自动同步上游的非广告操作。上游作者保留各自权利，相关声明见[AIsouler说明](https://github.com/AIsouler/GKD_subscription/blob/v406/README.md)和[aoguai说明](https://github.com/aoguai/subscription/blob/v89/LEGAL.md)。本仓库提供可直接查看和编辑的完整订阅源文件，适用[GPL-3.0](./LICENSE.txt)，不提供担保。
 
+## 原图与实机检查
+
+从v7起，微信和QQ分别提供“发送时勾选”和“打开图片时查看”，在订阅的“原图”类别下可分别关闭。原图可能包含拍摄地点等元数据，下载也会消耗流量。不会代点发送、原视频或流量确认。自动勾选每次进入选图页最多一次，手动取消后不会立即重勾。
+
+如果全部应用均无触发，检查订阅页闪电图标是否显示已暂停匹配。该开关独立于无障碍服务。触发记录在首页。微信若没有暴露可见广告控件，无法安全自动点击入口；可手动展开广告菜单，受支持的面板会继续选择关闭项。更新提示仍保留。
+
+[GitHub Actions维护流程](maintenance/README.md)

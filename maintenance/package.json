@@ -5,7 +5,7 @@
   "scripts": {
     "check": "node validate.mjs && node compat.mjs",
     "maintain": "node maintain.mjs",
-    "test": "node --test policy.test.mjs"
+    "test": "node --test policy.test.mjs photos.test.mjs"
   },
   "dependencies": {
     "@gkd-kit/selector": "0.6.1",
@@ -15,3 +15,4 @@
     "selold": "npm:@gkd-kit/selector@0.5.22"
   }
 }
+

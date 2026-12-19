@@ -91,10 +91,11 @@ if(changed){
  put('sources.json',lock,2)
  output('changed','true')
  report('已通过构建与两种回放检查，候选版本v'+next.version+'。')
-}else report('订阅无变化，保留v'+current.version+'。')
+}else {put('build/gkd.json',current);put('build/gkd.version.json',{id:current.id,version:current.version});report('订阅无变化，保留v'+current.version+'。')}
 const month=new Date().toISOString().slice(0,7)
 const file='last-check.json'
 if(changed||!fs.existsSync(file)||read(file).month!==month){
  put(file,{month,version:changed?next.version:current.version,upstream:{ai:lock.ai.version,ao:lock.ao.version},checks:read('build/validation.json')},2)
 }
+
 
