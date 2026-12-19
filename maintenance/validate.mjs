@@ -96,6 +96,8 @@ assert(!stats.unexpected&&!stats.overlap&&!stats.miss,'Review unexpected matches
 // No device input is dispatched here. GKD binds preKeys within the group and its scopeKeys.
 const wx=s.apps.find(a=>a.id==='com.tencent.mm')
 const paths=[
+ [[14783820,401,2,0],[12663984,401,7,250]],
+ [[15284966,401,2,0],[12905846,401,3,250]],
  [[16796725,403,0,0],[16796729,403,20,155]],
  [[15198413,403,0,0],[15198422,403,20,155]],
  [[16796663,403,0,0],[16796666,404,25,178],[16796674,404,50,314]],
@@ -121,9 +123,14 @@ function sequence(steps,feedback=true){
  return true
 }
 for(const path of paths)assert(sequence(path),JSON.stringify(path))
-assert(sequence(paths[0],false))
-assert(!sequence(paths[2],false))
-assert(!sequence(paths[2].slice(1)))
-assert(!sequence([paths[2][0],paths[2][2]]))
+const directlyClosed=paths.filter(p=>p.some(([,group,key])=>group===403&&key===20))
+const withFeedback=paths.filter(p=>p.some(([,group])=>group===404))
+assert(directlyClosed.length&&withFeedback.length)
+for(const path of directlyClosed)assert(sequence(path,false))
+for(const path of withFeedback){
+ assert(!sequence(path,false))
+ assert(!sequence(path.slice(1)))
+ assert(!sequence([path[0],path[2]]))
+}
 assert(!sequence([[16796725,403,0,0],[16796729,404,25,155]]))
 console.log('WeChat sequence checks: direct, feedback, separate cooldowns and vetoes passed')

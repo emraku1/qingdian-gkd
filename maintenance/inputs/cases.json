@@ -1059,7 +1059,7 @@
       12
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "14802057": {
@@ -1182,7 +1182,7 @@
       12
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "15374440": {
@@ -1792,6 +1792,11 @@
     "step": true,
     "kind": "微信"
   },
+  "18817451": {
+    "kind": "微信菜单标签错位",
+    "targets": [],
+    "step": false
+  },
   "19035037": {
     "targets": [],
     "optional": false,
@@ -1865,6 +1870,13 @@
     "targets": [
       20
     ]
+  },
+  "19650367": {
+    "kind": "微信旧版菜单",
+    "targets": [
+      10
+    ],
+    "step": true
   },
   "19665911": {
     "kind": "朋友圈广告标题栏",

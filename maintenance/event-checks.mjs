@@ -79,3 +79,35 @@ const unreadable=snap(32857934)
 unreadable.find(n=>n.id===153).attr.text=null
 assert.equal(evaluate(group(450),group(450).rules[0],query(unreadable,new Map(),20)),null)
 console.log('Rejected editor overlay, disconnected list, missing title bar, checked and missing photo controls')
+
+const closeMenu=group(401).rules.find(r=>r.key===2)
+assert.equal(closeMenu.preKeys,undefined)
+assert.equal(closeMenu.action,'clickNode')
+function manualClose(nodes){
+ const q=query(nodes)
+ const cell=q(closeMenu.matches[0],false)
+ if(closeMenu.excludeMatches.some(t=>q(t,false)))return null
+ return cell?.id??null
+}
+const sponsor=snap(14783820)
+assert.equal(manualClose(sponsor),12)
+for(const edit of [
+  nodes=>{nodes.find(n=>n.id===5).attr.text='其他标题'},
+  nodes=>{nodes.find(n=>n.id===6).attr.text='其他问题'},
+  nodes=>{nodes.find(n=>n.id===12).attr.clickable=false},
+  nodes=>{nodes.find(n=>n.id===14).attr.text='查看详情'},
+  nodes=>{nodes.find(n=>n.id===14).attr.visibleToUser=false},
+  nodes=>{nodes.push({id:90002,pid:0,attr:{name:'android.widget.TextView',text:'发现新版本',visibleToUser:true}})}
+]){
+ const nodes=structuredClone(sponsor)
+ edit(nodes)
+ assert.equal(manualClose(nodes),null)
+}
+assert.equal(manualClose(snap(18817451)),null)
+const newIds=snap(32857934)
+for(const n of newIds)if(n.attr){n.attr.id=null;n.attr.vid=null}
+const pick=group(450).rules[0]
+assert.equal(evaluate(group(450),pick,query(newIds,new Map(),20)),151)
+newIds.find(n=>n.id===152).attr.checked=true
+assert.equal(evaluate(group(450),pick,query(newIds,new Map(),20)),null)
+console.log('Manual ad menu, silent control, changed resource names and selection reversals checked')
