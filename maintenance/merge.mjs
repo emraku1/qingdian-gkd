@@ -33,7 +33,7 @@ const feedback=/不感兴趣|屏蔽|不喜欢|不想看|不看此|反馈|与我�
 const cg=s.globalGroups[0]
 const extraCats=['开屏广告','局部广告','全屏广告','分段广告','广告反馈','敏感场景','兼容广告','小程序广告反馈']
 for(const [i,name] of extraCats.entries())if(name!=="分段广告")s.categories.push({key:i+20,name,enable:null})
-s.id=621946838;s.version=version;s.name='轻点·只关广告';s.author='轻点 · 基于 AIsouler / aoguai';s.checkUpdateUrl='gkd.version.json'
+s.id=621946838;s.version=version;s.name='轻点·只关广告';s.author='轻点 · 基于 AIsouler / aoguai';delete s.checkUpdateUrl // One CDN object is authoritative for both version and rules.
 const core=new Map(s.apps.map(a=>[a.id,structuredClone(a)]))
 const apps=new Map(s.apps.map(a=>[a.id,a]))
 const summary=[],pool=new Map(),keyOf=(src,id,k)=>src+'|'+id+'|'+k

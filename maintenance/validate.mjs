@@ -5,7 +5,7 @@ import {Selector,createDefaultSelectorTypeModel,JsNodeAdapter} from '@gkd-kit/se
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const s=read('build/gkd.json'),listed=read('build/mapping.json')
 const unique=(l,id)=>{let a=l.map(v=>v[id]).filter(t=>t!=null);assert.equal(a.length,new Set(a).size,JSON.stringify(a.slice(0,15)))}
-assert.equal(s.id,621946838);assert.deepEqual(read('build/'+s.checkUpdateUrl),{id:s.id,version:s.version})
+assert.equal(s.id,621946838);assert.equal(s.checkUpdateUrl,undefined);assert.deepEqual(read('build/gkd.version.json'),{id:s.id,version:s.version})
 unique(s.apps,'id');unique(s.globalGroups,'key');unique(s.categories,'key')
 const canon=new Map(),model=createDefaultSelectorTypeModel()
 let groups=0,active=0,total=0,dupes=[]

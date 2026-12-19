@@ -43,3 +43,11 @@ test('original photos exclude video, zero length and network confirmation',()=>{
   }
  }
 })
+test('WeChat explicit original option without a label sibling and text-only gallery button',()=>{
+ const button=node(1,'ImageButton',null,{desc:'未选中,原图,复选框'})
+ assert.equal(target(wx,450,[button]),1)
+ button.attr.desc='已选中,原图,复选框'
+ assert.equal(target(wx,450,[button]),null)
+ assert.equal(target(wx,451,[node(1,'Button','查看原图')]),1)
+ assert.equal(target(wx,451,[node(1,'Button','查看原视频')]),null)
+})

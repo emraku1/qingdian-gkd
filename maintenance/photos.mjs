@@ -10,16 +10,18 @@ export function addPhotoRules(s,update,protect){
    desc:toggle?'只勾未选中的原图选项，不发送。每次进入该页面至多勾选一次。':'只加载已打开照片的原图，会增加流量。保留流量提示，不加载原视频。',
    fastQuery:false,matchRoot:true,resetMatch:'activity',...(toggle?{actionMaximum:1}:{}),
    actionCd:toggle?1000:1800,actionDelay:toggle?120:260,
-   rules:[{key:0,action:'clickNode',anyMatches,excludeMatches:veto}]})
+   rules:[{key:0,action:app===wx?'click':'clickNode',anyMatches,excludeMatches:veto}]})
  }
  s.categories.push({key:40,name:'原图',enable:true})
  const tag='[text="原图"||text="原圖"||text="Full Image"]'+visible
+ const buttonForImage=clickable+'[width<240&&height<240]'
  const unselected='[desc="未选中,原图,复选框"||desc="未选中，原图，复选框"||desc="Unselected, full image, check box"||desc^="未選定,原圖"][checked!=true]'
  group(wx,450,'发送时勾选',[
   '.plugin.gallery.ui.AlbumPreviewUI','.plugin.gallery.ui.ImagePreviewUI',
   '.plugin.picker.LocalMediaPickerUI','.plugin.picker.preview.LocalMediaPreviewUI'
  ],[
-  '@[name$="ImageButton"||name$="ImageView"][text=null||text=""]'+unselected+clickable+' + TextView'+tag,
+  '[desc="未选中,原图,复选框"||desc="未选中，原图，复选框"||desc="Unselected, full image, check box"||desc^="未選定,原圖"][text=null||text=""][checked!=true][name$="ImageButton"||name$="ImageView"||name$="CheckBox"]'+buttonForImage,
+  '@[desc^="未选中"||desc^="未選定"||desc^="Unselected"][text=null||text=""][checked!=true][clickable=true]'+visible+' + TextView'+tag,
   '@RelativeLayout[childCount=2]'+clickable+' > CheckBox[checkable=true][checked=false]'+visible+' + TextView'+tag,
   'ImageButton[vid="km9"][text="原图"]'+visible+' + TextView[vid="km5"][text=""]'+unselected+clickable
  ],true)
@@ -28,6 +30,7 @@ export function addPhotoRules(s,update,protect){
  ],true)
  const size=' *[（(]?([1-9][0-9]*([.][0-9]+)?|0[.][0-9]*[1-9][0-9]*) *[KkMmGg][Bb]?[)）]?'
  group(wx,451,'打开图片时查看',['.ui.chatting.gallery.ImageGalleryUI','.ui.LauncherUI'],[
+  'Button[text="查看原图"||text="查看原圖"||text="View Original"]'+clickable,
   'Button[text~="^(查看)?原[图圖]'+size+'$"]'+clickable
  ],false)
  const original='TextView[desc="查看原图"||desc="查看原圖"][text~="^查看原[图圖]('+size+')?$"]'
