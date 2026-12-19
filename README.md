@@ -1,14 +1,14 @@
 # 轻点 · GKD广告规则
 
-[订阅文件](https://cdn.jsdelivr.net/gh/emraku1/qingdian-gkd/gkd.json) · [GitHub直链](https://raw.githubusercontent.com/emraku1/qingdian-gkd/main/gkd.json) · [版本](./gkd.version.json)
+[固定订阅链接](https://raw.githubusercontent.com/emraku1/qingdian-gkd/main/gkd.json) · [版本](./gkd.version.json)
 
 在GKD的“订阅”页点右下角“＋”，粘贴下面一行。
 
 ```text
-https://cdn.jsdelivr.net/gh/emraku1/qingdian-gkd/gkd.json
+https://raw.githubusercontent.com/emraku1/qingdian-gkd/main/gkd.json
 ```
 
-多个地址共用一个订阅ID，只添加一个。请停用原来两份订阅、旧离线版及重复的本地开屏组。下拉订阅列表可手动刷新，CDN缓存可能稍晚更新。
+已经使用上述Raw链接的用户无需修改、删除或重新添加订阅。请停用原来两份订阅、旧离线版及重复的本地开屏组。下拉订阅列表可手动刷新。GKD读取同一份正文中的版本号和规则，独立版本文件只用于展示。Raw仍可能短时缓存，刚发布时请稍后刷新，勿反复重装。
 
 默认保留软件更新提示，启用应用专用开屏、通用开屏、微信的直接关闭项及有限的应用内广告关闭组。先使用默认配置。除微信公众号广告反馈以外的反馈组、敏感场景、自动上滑、旧版及部分依赖坐标的规则默认关闭。开启反馈组可能向应用提交推荐偏好，部分布局会通过图标位置点击。应用界面随版本变化，发生误点可在触发记录定位并停用对应规则。不要一次性打开全部组。
 

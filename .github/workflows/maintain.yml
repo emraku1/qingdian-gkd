@@ -17,7 +17,7 @@ jobs:
   maintain:
     if: github.repository == 'emraku1/qingdian-gkd' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     permissions:
       contents: write
     defaults:
@@ -60,7 +60,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "GKD maintenance · v$(node -p "require('../gkd.version.json').version")"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
-      - name: Refresh CDN and verify subscription
+      - name: Verify the fixed GitHub Raw URL, then refresh legacy mirrors
         env:
           RELEASE: ${{ steps.build.outputs.changed }}
         run: node check-live.mjs
