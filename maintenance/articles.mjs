@@ -3,15 +3,6 @@ export function articleMenus(s, update, protect) {
  const wx=s.apps.find(a=>a.id==='com.tencent.mm')
  const direct=wx.groups.find(g=>g.key===403)
  const feedback=wx.groups.find(g=>g.key===404)
- const moments=wx.groups.find(g=>g.key===401)
- const both=moments.rules.find(r=>r.key===5)
- const second=both.anyMatches.pop()
- both.name='关闭该广告面板'
- moments.rules.push({...both,key:7,name:'广告原因面板直接关闭',anyMatches:[second]})
- const header=moments.rules.find(r=>r.key===6)
- // Permit another attempt on a subsequent ad without repeatedly tapping a moving title.
- header.actionCd=3000
- header.actionMaximum=6
  const shown='[visibleToUser=true][width>0&&height>0&&top>=0]'
  const adLabel='[text="广告"||text="广告 "||text="广告　"||text="廣告"]'+shown
  const openPanel='[text="关闭此广告"||text="关闭该广告"||text="不感兴趣"||text="与我无关"||text="感谢你的反馈"||text="投诉广告"||text="反馈原因"]'+shown

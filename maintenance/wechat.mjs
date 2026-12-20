@@ -6,7 +6,7 @@
 export function useWechatEventSources(subscription) {
   const wx=subscription.apps.find(app=>app.id==='com.tencent.mm')
   for(const g of wx.groups){
-    if(![401,402,403,404,450,451].includes(g.key))continue
+    if(![403,404,450,451].includes(g.key))continue
     g.matchRoot=false
     g.fastQuery=false
     for(const rule of g.rules){
@@ -21,9 +21,6 @@ export function useWechatEventSources(subscription) {
     }
     delete g.actionDelay
   }
-  // Require a native node action for the visible Moments entry. In particular,
-  // never synthesize a tap on a comment editor that might cover the list.
-  wx.groups.find(g=>g.key===401).rules.find(r=>r.key===0).action='clickNode'
 }
 
 /**
@@ -52,42 +49,42 @@ export function addWechatPanelQueries(subscription){
  const buttons=view.anyMatches.slice()
  view.anyMatches.push(...buttons.map(t=>'@'+t+imageScope))
  view.action='clickNode'
- // A partial feed cannot see a sibling editor directly. Require both the
- // unobstructed list container and the independently visible toolbar above it.
- const header=group(401).rules.find(r=>r.key===6)
- const card=header.matches[0]
- const list='RecyclerView[id="com.tencent.mm:id/hbs"][visibleToUser=true][parent.id="com.tencent.mm:id/mce"]'
- const feed=list+'[parent.childCount=2]'
- const toolbar='[desc="拍照分享"][visibleToUser=true][height>0][bottom<getPrev(1).top]'
- const container='ViewGroup[id="com.tencent.mm:id/crd"][visibleToUser=true]'
- header.matchRoot=false
- header.matches=[feed,toolbar+' <<n '+container+' >n @'+card+'[parent.parent!=null]']
- header.excludeMatches.push('[name$="EditText"||text="发表"||text="发送"||desc="发表"||desc="发送"][visibleToUser=true] <<n '+container+' >n '+list)
- header.name='广告标题栏菜单（复查工具栏和评论区域）'
- header.actionDelay=300
+ // A grid event may come from a reparented picker. Require the toolbar in
+ // the same picker, without relying on the number of wrappers or their IDs.
+ send.anyMatches.unshift(box+' <<n LinearLayout[vid="gbm"] <n ViewGroup >n RecyclerView[vid="lqa"][childCount>0]')
+ // Android can index controls independently of child traversal. Only use this
+ // path in a blank window. Both rules share one check per picker activity.
+ group(450).rules.push({
+  key:1,name:'选图页按原图标签查找未选中的复选框',action:'clickNode',
+  matchRoot:true,fastQuery:true,actionMaximumKey:0,actionCdKey:0,
+  activityIds:['.plugin.picker.LocalMediaPickerUI','.plugin.picker.preview.LocalMediaPreviewUI'],
+  matches:['[parent=null][childCount=0]',
+   '@RelativeLayout[childCount=2][clickable=true]'+positive+' > CheckBox[checkable=true][checked=false][visibleToUser=true] + TextView[text="原图"||text="原圖"||text="Full Image"][visibleToUser=true]'],
+  excludeMatches:send.excludeMatches
+ })
 }
 
-// This is a separate window. It can be reached by a user tap or by a rule.
-// Match the whole dialog including both prompts and the right-hand close cell.
-export function bindSponsoredMenu(subscription){
- const wx=subscription.apps.find(a=>a.id==='com.tencent.mm')
+// Only act on the open sheet. Its second step may be reached entirely by hand.
+// Let the sheet expand, then recheck the full window and the labelled control.
+export function manualMoments(s,update,protect){
+ const wx=s.apps.find(a=>a.id==='com.tencent.mm')
+ wx.groups=wx.groups.filter(g=>g.key!==402)
+ s.categories=s.categories.filter(c=>c.key!==10)
  const moments=wx.groups.find(g=>g.key===401)
- const prompt='RelativeLayout > TextView[index=0][text="赞助商提供的广告信息"||text="Sponsored story"][visibleToUser=true] + TextView[text="你觉得这条广告怎么样？"||text="你觉得这条广告怎么样"||text="你觉得这条广告怎么样?"||text="What do you think of this ad?"][visibleToUser=true] + FrameLayout > LinearLayout[childCount=2]'
- const target='@LinearLayout[index=1][clickable=true][visibleToUser=true][width>0&&height>0]'
- const label='TextView[text="关闭该广告"||text="Close Ad"][visibleToUser=true]'
- const close=moments.rules.find(r=>r.key===2)
- delete close.preKeys
- close.name='赞助商广告菜单直接关闭'
- close.matchRoot=true
- close.action='clickNode'
- close.matches=[prompt+' > '+target+' > '+label]
- // The variant with no button text still requires a prior successful entry.
- // Never infer the feedback choice from an unlabelled pair after a manual tap.
- const oldCell=moments.rules.find(r=>r.key===4)
- delete oldCell.matches
- oldCell.anyMatches=[['n2i','n2t'],['hue','hup']].map(([left,right])=>
-  prompt+' > LinearLayout[id="com.tencent.mm:id/'+left+'"][childCount=0][clickable=true] + LinearLayout[id="com.tencent.mm:id/'+right+'"][childCount=0][clickable=true][visibleToUser=true][width>0&&height>0]')
- const legacy=wx.groups.find(g=>g.key===402)
- legacy.rules.find(r=>r.key===2).excludeMatches.push(close.matches[0])
- moments.desc='可识别的朋友圈广告自动打开菜单。手动点开标有赞助商提示的菜单也可直接关闭，不选择反馈。'
+ const shown='[visibleToUser=true]'
+ const button=shown+'[clickable=true][checkable!=true][width>=32&&height>=24&&top>=0]'
+ const veto=[update,protect,'[name$="EditText"||text="发表"||text="发送"||text="不感兴趣原因"||text="提交投诉"||text="举报"]'+shown]
+ const prompt='RelativeLayout > TextView[index=0][text="赞助商提供的广告信息"||text="Sponsored story"]'+shown+' + TextView[text="你觉得这条广告怎么样？"||text="你觉得这条广告怎么样"||text="你觉得这条广告怎么样?"||text="What do you think of this ad?"]'+shown+' + FrameLayout > LinearLayout[childCount=2]'
+ const close=(key,name,...matches)=>({key,name,action:'clickNode',matches,excludeMatches:veto})
+ Object.assign(moments,{
+  desc:'手动点广告标记后，自动点关闭项和“直接关闭”。不打开广告，不选择反馈原因。',
+  matchRoot:true,fastQuery:false,actionDelay:160,actionCd:650,
+  rules:[
+   close(2,'关闭赞助商广告',prompt+' > @LinearLayout[index=1]'+button+' > TextView[text="关闭该广告"||text="Close Ad"]'+shown),
+   close(5,'关闭广告菜单','TextView[text="对广告不感兴趣?"||text="对广告不感兴趣？"||text="广告反馈"]'+shown+' < LinearLayout + FrameLayout > TextView[text="关闭该广告"||text="关闭广告"]'+button),
+   close(1,'关闭旧版广告菜单','RelativeLayout > TextView[text="对这条广告不感兴趣？"||text="對這則廣告不感興趣？"||text="Not interested in this ad?"]'+shown+' +n TextView[text="关闭该广告"||text="關閉此廣告"||text="Close the ad"]'+button),
+   close(7,'原因面板直接关闭','[text="关闭该广告的原因"]'+shown,'[text="直接关闭"]'+button),
+   close(3,'英文原因面板直接关闭','RelativeLayout > TextView[text="Reason for closing the ad"]'+shown+' +n TextView[text="Close"]'+button)
+  ]
+ })
 }

@@ -71,12 +71,10 @@
     "kind": "微信"
   },
   "12642588": {
-    "targets": [
-      88
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信朋友圈"
+    "kind": "朋友圈列表不自动展开"
   },
   "12646837": {
     "targets": [],
@@ -111,7 +109,7 @@
       7
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "12678937": {
@@ -313,12 +311,10 @@
     "kind": "应用内广告"
   },
   "12888129": {
-    "targets": [
-      90
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信朋友圈"
+    "kind": "朋友圈列表不自动展开"
   },
   "12901045": {
     "targets": [
@@ -329,28 +325,24 @@
     "kind": "应用内广告"
   },
   "12905837": {
-    "targets": [
-      94
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信"
+    "kind": "朋友圈列表不自动展开"
   },
   "12905846": {
     "targets": [
       7
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "12907641": {
-    "targets": [
-      85
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信朋友圈"
+    "kind": "朋友圈列表不自动展开"
   },
   "12909385": {
     "targets": [],
@@ -367,12 +359,10 @@
     "kind": "应用内广告"
   },
   "13000395": {
-    "targets": [
-      87
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信"
+    "kind": "朋友圈列表不自动展开"
   },
   "13070251": {
     "targets": [
@@ -719,19 +709,17 @@
     "kind": "应用内广告"
   },
   "13791200": {
-    "targets": [
-      67
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信"
+    "kind": "朋友圈列表不自动展开"
   },
   "13791202": {
     "targets": [
       7
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "13804525": {
@@ -753,7 +741,7 @@
       11
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "13931051": {
@@ -809,7 +797,7 @@
       7
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "14292844": {
@@ -957,20 +945,16 @@
     "step": true
   },
   "14647413": {
-    "targets": [
-      75
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信朋友圈"
+    "kind": "朋友圈列表不自动展开"
   },
   "14647839": {
-    "targets": [
-      12
-    ],
+    "targets": [],
     "optional": false,
-    "step": true,
-    "kind": "微信"
+    "step": false,
+    "kind": "无文字选项不推测"
   },
   "14647940": {
     "targets": [],
@@ -1043,14 +1027,12 @@
       7
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "14783802": {
-    "kind": "朋友圈广告标题栏",
-    "targets": [
-      66
-    ],
+    "kind": "朋友圈列表不自动展开",
+    "targets": [],
     "optional": false,
     "step": false
   },
@@ -1198,14 +1180,12 @@
       7
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "15531539": {
-    "kind": "朋友圈广告标题栏",
-    "targets": [
-      62
-    ],
+    "kind": "朋友圈列表不自动展开",
+    "targets": [],
     "optional": false,
     "step": false
   },
@@ -1795,7 +1775,8 @@
   "18817451": {
     "kind": "微信菜单标签错位",
     "targets": [],
-    "step": false
+    "step": false,
+    "optional": false
   },
   "19035037": {
     "targets": [],
@@ -1836,16 +1817,14 @@
       7
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "19633571": {
-    "targets": [
-      45
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信朋友圈"
+    "kind": "朋友圈列表不自动展开"
   },
   "19637941": {
     "kind": "微信原图",
@@ -1858,12 +1837,10 @@
     ]
   },
   "19644924": {
-    "targets": [
-      42
-    ],
+    "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信朋友圈"
+    "kind": "朋友圈列表不自动展开"
   },
   "19645122": {
     "kind": "微信原图",
@@ -1872,27 +1849,22 @@
     ]
   },
   "19650367": {
-    "kind": "微信旧版菜单",
-    "targets": [
-      10
-    ],
-    "step": true
+    "kind": "无文字选项不推测",
+    "targets": [],
+    "step": false,
+    "optional": false
   },
   "19665911": {
-    "kind": "朋友圈广告标题栏",
-    "targets": [
-      56
-    ],
+    "kind": "朋友圈列表不自动展开",
+    "targets": [],
     "optional": false,
     "step": false
   },
   "19666176": {
-    "targets": [
-      10
-    ],
+    "targets": [],
     "optional": false,
-    "step": true,
-    "kind": "微信"
+    "step": false,
+    "kind": "无文字选项不推测"
   },
   "19666787": {
     "targets": [],
@@ -1904,7 +1876,7 @@
     "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信"
+    "kind": "朋友圈列表不自动展开"
   },
   "20035670": {
     "targets": [
@@ -2252,7 +2224,7 @@
     "targets": [],
     "optional": false,
     "step": false,
-    "kind": "微信"
+    "kind": "朋友圈列表不自动展开"
   },
   "28643685": {
     "targets": [
@@ -2279,10 +2251,8 @@
     "kind": "微信朋友圈"
   },
   "28844017": {
-    "kind": "朋友圈广告标题栏",
-    "targets": [
-      63
-    ],
+    "kind": "朋友圈列表不自动展开",
+    "targets": [],
     "optional": false,
     "step": false
   },
@@ -2291,7 +2261,7 @@
       11
     ],
     "optional": false,
-    "step": true,
+    "step": false,
     "kind": "微信"
   },
   "29379312": {
