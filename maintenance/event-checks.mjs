@@ -23,8 +23,8 @@ function evaluate(g,r,eventQuery,windowQuery=rootQuery){
 const examples=[
  [16796725,21,403,0,61], [17113565,21,403,20,63],
  [16796663,21,403,0,360], [16987144,24,450,0,25],
- [16987144,25,450,0,25], [32857934,148,450,0,151],
- [32857934,20,450,0,151],[33297749,14,450,0,44],
+ [16987144,25,450,0,25], [32857934,148,450,1,151],
+ [32857934,20,450,1,151],[33297749,14,450,2,44],
  [16987145,13,450,0,215],[27852612,11,450,0,243],
  [25009442,27,451,0,54],[19638010,27,451,0,50],[19515095,7,451,0,20],
 ]
@@ -83,14 +83,6 @@ reason.find(n=>n.id===6).attr.text=null
 assert.deepEqual(panel(reason),[7])
 reason.find(n=>n.id===5).attr.text='其他原因'
 assert.deepEqual(panel(reason),[])
-const selected=snap(32857934)
-selected.find(n=>n.id===152).attr.checked=true
-assert.equal(evaluate(group(450),group(450).rules[0],query(selected,new Map(),20)),null)
-const unreadable=snap(32857934)
-unreadable.find(n=>n.id===153).attr.text=null
-assert.equal(evaluate(group(450),group(450).rules[0],query(unreadable,new Map(),20)),null)
-console.log('Manual-only menus, animation, changed subtitle, checked and missing photo controls passed')
-
 const closeMenu=group(401).rules.find(r=>r.key===2)
 assert.equal(closeMenu.preKeys,undefined)
 assert.equal(closeMenu.action,'clickNode')
@@ -115,51 +107,60 @@ for(const edit of [
  assert.equal(manualClose(nodes),null)
 }
 assert.equal(manualClose(snap(18817451)),null)
-const newIds=snap(32857934)
-for(const n of newIds)if(n.attr){n.attr.id=null;n.attr.vid=null}
-const pick=group(450).rules[0]
-assert.equal(evaluate(group(450),pick,query(newIds,new Map(),20)),151)
-newIds.find(n=>n.id===152).attr.checked=true
-assert.equal(evaluate(group(450),pick,query(newIds,new Map(),20)),null)
-console.log('Manual ad menu, silent control, changed resource names and selection reversals checked')
+console.log('Manual ad menu, clipped controls and changed subtitle checked')
 
-const wrapped=snap(32857934)
-const picker=wrapped.find(n=>n.id===9)
-picker.attr.vid=null
-picker.attr.childCount=4
-wrapped.push({id:999,pid:9,attr:{name:'android.widget.FrameLayout',childCount:0}})
-assert.equal(evaluate(group(450),pick,query(wrapped,new Map(),20)),151)
-// Model an empty child list with an independent native text index. The
-// selector must query the label and still verify the actual check state.
-const indexed=group(450).rules.find(r=>r.key===1)
-assert.equal(indexed.actionMaximumKey,pick.key)
-assert.equal(indexed.actionCdKey,pick.key)
-function nativeTarget(nodes){
- const ask=query(nodes)
- const index=(t,fast)=>rootQuery(t,fast)??(fast&&indexed.anyMatches.includes(t)?ask(t,fast):null)
- return evaluate(group(450),indexed,rootQuery,index)
-}
-for(const [id,target] of [[32857934,151],[33297749,44]]){
- const nodes=snap(id)
- assert.equal(nativeTarget(nodes),target)
- const label=nodes.find(n=>n.id===target+2)
- const check=nodes.find(n=>n.id===target+1)
- label.textQf=false
- assert.equal(nativeTarget(nodes),target)
- check.attr.checked=true
- assert.equal(nativeTarget(nodes),null)
- check.attr.checked=false
- check.idQf=false
- assert.equal(nativeTarget(nodes),null)
- label.textQf=true
- assert.equal(nativeTarget(nodes),target)
- check.idQf=true
- for(const text of [null,'选择','发送']){
-  label.attr.text=text
-  assert.equal(nativeTarget(nodes),null)
+// Keep old gallery and both new activities distinct. Verify native index lookups
+// independently from the event subtree and normal window traversal.
+const photos=group(450)
+const original=photos.rules.find(r=>r.key===0)
+assert.equal(photos.actionMaximum,1)
+for(const [id,key,source,target] of [[32857934,1,20,151],[33297749,2,14,44]]){
+ const sample=JSON.parse(fs.readFileSync(path+'/'+id+'.json'))
+ const rules=photos.rules.filter(r=>(r.activityIds??photos.activityIds).includes(sample.activityId.slice(wx.id.length)))
+ assert.deepEqual(rules.map(r=>r.key),[key])
+ const r=rules[0]
+ assert.equal(r.actionMaximumKey,original.key)
+ assert.equal(r.actionCdKey,original.key)
+ assert.equal(r.action,'clickNode')
+ assert(!r.position)
+ const test=(edit,expect,start=source,indexOnly=false)=>{
+  const nodes=structuredClone(sample.nodes)
+  const attr=k=>nodes.find(n=>n.id===k).attr
+  edit(attr(target),attr(target+1),attr(target+2),nodes)
+  const q=query(nodes,new Map(),indexOnly?0:start,indexOnly)
+  assert.equal(evaluate(photos,r,q),expect,id+' '+String(edit).slice(0,100))
  }
- label.attr.text='原图'
- check.attr.checked=true
- assert.equal(nativeTarget(nodes),null)
+ test(()=>{},target)
+ // No text or text search, but the verified three-ID cell and state survive.
+ test((c,b,l)=>{l.text=null},target,source,true)
+ test((c,b,l,nodes)=>{l.text=null;for(const n of nodes){n.idQf=false;n.textQf=false}},target,target)
+ test((c,b,l,nodes)=>{l.text='';nodes[target].idQf=false},target,source,true)
+ test((c,b,l,nodes)=>{nodes[target+1].idQf=false;l.text=null},target,source,true)
+ test((c,b,l,nodes)=>{for(const n of nodes)n.idQf=false},target,source,true)
+ test((c,b,l,nodes)=>{for(const n of nodes){n.idQf=false;n.textQf=false}},null,source,true)
+ for(const edit of [
+  (c,b,l)=>{l.text=null;b.checked=true},
+  (c,b,l)=>{l.text=null;b.checkable=false},
+  (c,b,l)=>{l.text=null;b.checked=null},
+  (c,b,l)=>{l.text=null;b.vid=null},
+  (c,b,l)=>{l.text=null;c.vid=null},
+  (c,b,l)=>{l.text=null;l.vid=null},
+  (c,b,l)=>{l.text=null;b.visibleToUser=false},
+  (c,b,l)=>{l.text=null;c.clickable=false},
+  (c,b,l)=>{l.text=null;c.vid=key===1?'vh3':'vbn'},
+  (c,b,l)=>{c.desc='发送(1)'},
+  (c,b,l)=>{c.text='发送'},
+  (c,b,l)=>{l.text='选择'},
+  (c,b,l)=>{l.text='发送'},
+  (c,b,l)=>{b.checked=true},
+  (c,b,l)=>{c.visibleToUser=false},
+  (c,b,l,nodes)=>{for(const n of nodes)n.attr={name:null,visibleToUser:false,childCount:0}},
+  (c,b,l,nodes)=>{nodes.push({id:5000,pid:0,attr:{name:'android.widget.TextView',text:'立即更新',visibleToUser:true}})}
+ ])test(edit,null)
+ const changeIds=(c,b,l,nodes)=>{for(const n of nodes){n.attr.vid=null;n.attr.id=null;n.textQf=false;n.idQf=false}}
+ test(changeIds,target,target)
+ test(changeIds,target,source)
+ test((c,b,l,nodes)=>{changeIds(c,b,l,nodes);b.checked=true},null)
+ test((c,b,l,nodes)=>{changeIds(c,b,l,nodes);c.name='android.widget.LinearLayout';b.name='android.widget.CompoundButton'},target,target)
 }
-console.log('Extra picker children and independent ID and text lookup checked')
+console.log('WeChat picker and preview: separate scopes, IDs, unavailable text, state and vetoes checked')

@@ -32,37 +32,55 @@ export function addWechatPanelQueries(subscription){
  const wx=subscription.apps.find(a=>a.id==='com.tencent.mm')
  const group=key=>wx.groups.find(g=>g.key===key)
  const positive='[visibleToUser=true][width>0&&height>0][left>=0&&top>=0]'
- const original='[getChild(0).name$="CheckBox"][getChild(0).visibleToUser=true][getChild(0).checkable=true][getChild(0).checked=false][getChild(1).visibleToUser=true][getChild(1).text="原图"||getChild(1).text="原圖"||getChild(1).text="Full Image"]'
- const box='@RelativeLayout[childCount=2][clickable=true]'+positive+original
- const send=group(450).rules[0]
- // Start at the event node and target the sibling toolbar before traversing thumbnail children.
- // Even when resource names change, require a true unchecked checkbox and an original-image label.
- send.anyMatches.unshift(box+' <<n LinearLayout[index=2][visibleToUser=true] <3 ViewGroup[childCount=3][visibleToUser=true] >n RecyclerView[childCount>0]'+positive)
+ const photo=group(450),send=photo.rules[0]
+ send.activityIds=photo.activityIds.filter(id=>id.startsWith('.plugin.gallery.'))
  send.action='clickNode'
  send.anyMatches.push(
-  box+' > CheckBox[checkable=true][checked=false][visibleToUser=true]',
-  box+' <<n ViewGroup[visibleToUser=true][vid="umg"||vid="uqd"] >n RecyclerView[childCount>0]'+positive,
   '@[name$="ImageButton"||name$="ImageView"][desc="未选中,原图,复选框"||desc="未选中，原图，复选框"||desc="Unselected, full image, check box"][text=null||text=""][clickable=true][checked!=true]'+positive+' <<n FrameLayout[vid="m7g"||vid="jlt"] >n RecyclerView[childCount>0]'+positive
  )
+ // The grid and preview have different original-image containers. Never click a
+ // thumbnail checkbox or infer the state from the label. Share one action limit.
+ const root=' <<n [parent=null]'
+ const safeCell='[clickable=true][checkable!=true][text=null||text=""][desc=null||desc!^="发送"&&desc!^="Send"]'+positive
+ const cell='@'+safeCell
+ const check='[checkable=true][checked=false]'+positive
+ const label='[text="原图"||text="原圖"||text="Full Image"][visibleToUser=true]'
+ const literal=cell+' > '+check+' + '
+ const control=cell+'[childCount=2][getChild(0).checkable=true][getChild(0).checked=false][getChild(0).visibleToUser=true][getChild(1).visibleToUser=true][getChild(1).text="原图"||getChild(1).text="原圖"||getChild(1).text="Full Image"]'
+ for(const [key,name,activity,container,caption] of [
+  [1,'新相册选图','.plugin.picker.LocalMediaPickerUI','vbn','vbr'],
+  [2,'新相册预览','.plugin.picker.preview.LocalMediaPreviewUI','vh3','vh7']
+ ]){
+  // When the text is missing, require ALL three known IDs and a readable
+  // unchecked checkbox inside a two-child cell. Reject contradictory labels.
+  const known='@RelativeLayout[vid="'+container+'"][childCount=2]'+safeCell+
+   '[getChild(0).vid="km0"][getChild(0).name$="CheckBox"][getChild(0).checkable=true][getChild(0).checked=false][getChild(0).visibleToUser=true]'+
+   '[getChild(1).vid="'+caption+'"][getChild(1).name$="TextView"][getChild(1).text=null||getChild(1).text=""||getChild(1).text="原图"||getChild(1).text="原圖"||getChild(1).text="Full Image"]'
+  photo.rules.push({
+   key,name,activityIds:[activity],action:'clickNode',matchRoot:false,fastQuery:true,
+   actionMaximumKey:0,actionCdKey:0,
+   anyMatches:[
+    // Start with native lookups from the window even for a partial grid event.
+    known+root,
+    known+' > CheckBox[vid="km0"]'+root,
+    literal+label+root,
+    control+' > CheckBox[vid="km0"]'+root,
+    // Plain traversal still works when Android's text index is incomplete.
+    known+' > [checkable=true][checked=false][visibleToUser=true]',
+    literal+'[text~="^(原图|原圖|Full Image)$"][visibleToUser=true]',
+    control+' > [checkable=true][checked=false][visibleToUser=true]',
+    control+' <<n LinearLayout[index=2][visibleToUser=true] <3 ViewGroup[childCount=3][visibleToUser=true] >n RecyclerView[childCount>0]'+positive,
+    control+' <<n LinearLayout[vid="gbm"] <n ViewGroup >n RecyclerView[vid="lqa"][childCount>0]',
+    control+' <<n ViewGroup[visibleToUser=true][vid="umg"||vid="uqd"] >n RecyclerView[childCount>0]'+positive
+   ],
+   excludeMatches:[...send.excludeMatches,...send.excludeMatches.map(t=>t+root)]
+  })
+ }
  const view=group(451).rules[0]
  const imageScope=' <<n RelativeLayout[vid="cn9"||vid="bis"||vid="cwv"||vid="ddn"||vid="djg"] > ImageView[width>450][visibleToUser=true]'
  const buttons=view.anyMatches.slice()
  view.anyMatches.push(...buttons.map(t=>'@'+t+imageScope))
  view.action='clickNode'
- // A grid event may come from a reparented picker. Require the toolbar in
- // the same picker, without relying on the number of wrappers or their IDs.
- send.anyMatches.unshift(box+' <<n LinearLayout[vid="gbm"] <n ViewGroup >n RecyclerView[vid="lqa"][childCount>0]')
- // Android can index controls independently of child traversal. Only use this
- // path in a blank window. Both rules share one check per picker activity.
- group(450).rules.push({
-  key:1,name:'按复选框标识或原图标签查找未选中项',action:'clickNode',
-  matchRoot:true,fastQuery:true,actionMaximumKey:0,actionCdKey:0,
-  activityIds:['.plugin.picker.LocalMediaPickerUI','.plugin.picker.preview.LocalMediaPreviewUI'],
-  anyMatches:[
-   box+' > CheckBox[vid="km0"][checkable=true][checked=false][visibleToUser=true]',
-   '@RelativeLayout[childCount=2][clickable=true]'+positive+' > CheckBox[checkable=true][checked=false][visibleToUser=true] + TextView[text="原图"||text="原圖"||text="Full Image"][visibleToUser=true]'],
-  excludeMatches:['[parent=null][childCount>0]',...send.excludeMatches]
- })
 }
 
 // Only act on the open sheet. Its second step may be reached entirely by hand.

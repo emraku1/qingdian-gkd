@@ -20,13 +20,15 @@ class Nodes extends JsNodeAdapter{
  getChild(n,k){return n.children[k]?.attr?n.children[k]:null}
  getParent(n){return n.parent??null}
  getNodeKey(n){return n.id}
- getChildCount(n){return n.children.length}
+ getChildCount(n){return n.indexOnly?0:n.children.length}
  getInvoke(n,k,args){return k==='getChild'?this.getChild(n,args[0]):null}
 }
 const adapter=new Nodes()
-export function query(nodes,canon=new Map(),sourceId=0){
+export function query(nodes,canon=new Map(),sourceId=0,indexOnly=false){
  const tree=new Map(nodes.map(n=>[n.id,{...n,children:[]}]))
  for(let n of tree.values()){const p=tree.get(n.pid);if(p){n.parent=p;p.children.push(n)}}
+ // Simulate a window with no traversable children whose native lookup still returns controls.
+ if(indexOnly)tree.get(0).indexOnly=true
  const results=new Map(),start=tree.get(sourceId)
  if(!start)throw Error('Missing query source')
  return (t,fast)=>{
