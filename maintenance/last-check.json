@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "version": 13,
+  "version": 14,
   "upstream": {
     "ai": 406,
     "ao": 89
@@ -10,7 +10,7 @@
     "groups": 1268,
     "active": 315,
     "total": 2542,
-    "selectors": 2128,
+    "selectors": 2129,
     "dupes": []
   }
 }

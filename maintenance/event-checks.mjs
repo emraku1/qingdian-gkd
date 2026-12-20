@@ -53,8 +53,7 @@ assert(!group(402))
 for(const r of moments.rules){
  assert.equal(r.action,'clickNode')
  assert(!r.position&&!r.preKeys)
- assert(r.matchRoot??moments.matchRoot)
- assert((r.actionDelay??moments.actionDelay)>=100)
+ assert.equal(r.actionDelay??moments.actionDelay,0)
 }
 function panel(nodes){
  const q=query(nodes)
@@ -68,12 +67,18 @@ for(const [id,target] of [[14783820,12],[14783534,7],[28844015,8],[28844016,11]]
  const height=button.attr.height
  for(const h of [1,3,8]){
   button.attr.height=h
-  assert.deepEqual(panel(nodes),[])
+  assert.deepEqual(panel(nodes),[target])
  }
+ button.attr.height=0
+ assert.deepEqual(panel(nodes),[])
  button.attr.height=height
  assert.deepEqual(panel(nodes),[target])
 }
+// A full sheet may be visible for a single event. The next root can be blank.
 const reason=snap(14783534)
+const direct=moments.rules.find(r=>r.key===7)
+assert.equal(evaluate(moments,direct,query(reason,new Map(),4)),7)
+assert.equal(evaluate(moments,direct,rootQuery),null)
 reason.find(n=>n.id===6).attr.text=null
 assert.deepEqual(panel(reason),[7])
 reason.find(n=>n.id===5).attr.text='其他原因'
@@ -131,17 +136,30 @@ assert.equal(indexed.actionMaximumKey,pick.key)
 assert.equal(indexed.actionCdKey,pick.key)
 function nativeTarget(nodes){
  const ask=query(nodes)
- const index=(t,fast)=>rootQuery(t,fast)??(fast&&t.includes('text="原图"')?ask(t,fast):null)
+ const index=(t,fast)=>rootQuery(t,fast)??(fast&&indexed.anyMatches.includes(t)?ask(t,fast):null)
  return evaluate(group(450),indexed,rootQuery,index)
 }
 for(const [id,target] of [[32857934,151],[33297749,44]]){
  const nodes=snap(id)
  assert.equal(nativeTarget(nodes),target)
  const label=nodes.find(n=>n.id===target+2)
+ const check=nodes.find(n=>n.id===target+1)
  label.textQf=false
+ assert.equal(nativeTarget(nodes),target)
+ check.attr.checked=true
+ assert.equal(nativeTarget(nodes),null)
+ check.attr.checked=false
+ check.idQf=false
  assert.equal(nativeTarget(nodes),null)
  label.textQf=true
- nodes.find(n=>n.id===target+1).attr.checked=true
+ assert.equal(nativeTarget(nodes),target)
+ check.idQf=true
+ for(const text of [null,'选择','发送']){
+  label.attr.text=text
+  assert.equal(nativeTarget(nodes),null)
+ }
+ label.attr.text='原图'
+ check.attr.checked=true
  assert.equal(nativeTarget(nodes),null)
 }
-console.log('Extra picker children and independent text lookup checked')
+console.log('Extra picker children and independent ID and text lookup checked')
