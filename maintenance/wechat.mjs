@@ -45,26 +45,33 @@ export function addWechatPanelQueries(subscription){
  const cell='@'+safeCell
  const check='[checkable=true][checked=false]'+positive
  const label='[text="原图"||text="原圖"||text="Full Image"][visibleToUser=true]'
+ // Native lookup can return a control with no class name. Check its actual
+ // resource ID and checked state before considering any clickable ancestor.
+ const indexedCheck=' > [vid="km0"]'+check+'[index=0]'+root
+ const captionText='[getChild(1).text=null||getChild(1).text=""||getChild(1).text="原图"||getChild(1).text="原圖"||getChild(1).text="Full Image"]'
+ // Both picker layouts put the original option in an isolated middle cell
+ // between these controls. Their IDs are anchors only, never action targets.
+ const toolbar='getChild(1).clickable=false&&parent.index=1&&parent.childCount=1&&parent.parent.childCount=3&&parent.parent.getChild(0).vid="i05"&&parent.parent.getChild(2).vid="m3m"'
+ const readable='getChild(1).visibleToUser=true&&(getChild(1).text="原图"||getChild(1).text="原圖"||getChild(1).text="Full Image")'
  const literal=cell+' > '+check+' + '
  const control=cell+'[childCount=2][getChild(0).checkable=true][getChild(0).checked=false][getChild(0).visibleToUser=true][getChild(1).visibleToUser=true][getChild(1).text="原图"||getChild(1).text="原圖"||getChild(1).text="Full Image"]'
  for(const [key,name,activity,container,caption] of [
   [1,'新相册选图','.plugin.picker.LocalMediaPickerUI','vbn','vbr'],
   [2,'新相册预览','.plugin.picker.preview.LocalMediaPreviewUI','vh3','vh7']
  ]){
-  // When the text is missing, require ALL three known IDs and a readable
-  // unchecked checkbox inside a two-child cell. Reject contradictory labels.
-  const known='@RelativeLayout[vid="'+container+'"][childCount=2]'+safeCell+
-   '[getChild(0).vid="km0"][getChild(0).name$="CheckBox"][getChild(0).checkable=true][getChild(0).checked=false][getChild(0).visibleToUser=true]'+
-   '[getChild(1).vid="'+caption+'"][getChild(1).name$="TextView"][getChild(1).text=null||getChild(1).text=""||getChild(1).text="原图"||getChild(1).text="原圖"||getChild(1).text="Full Image"]'
+  const known='@[vid="'+container+'"][childCount=2]'+safeCell+
+   '[getChild(0).vid="km0"][getChild(0).checkable=true][getChild(0).checked=false][getChild(0).visibleToUser=true]'+
+   '[getChild(1).vid="'+caption+'"]'+captionText
+  const paired='vid="'+container+'"&&getChild(1).vid="'+caption+'"'
+  const indexed=cell+'[childCount=2]'+captionText+'[('+readable+')||('+paired+')||('+toolbar+')]'+indexedCheck
   photo.rules.push({
    key,name,activityIds:[activity],action:'clickNode',matchRoot:false,fastQuery:true,
    actionMaximumKey:0,actionCdKey:0,
    anyMatches:[
     // Start with native lookups from the window even for a partial grid event.
+    indexed,
     known+root,
-    known+' > CheckBox[vid="km0"]'+root,
     literal+label+root,
-    control+' > CheckBox[vid="km0"]'+root,
     // Plain traversal still works when Android's text index is incomplete.
     known+' > [checkable=true][checked=false][visibleToUser=true]',
     literal+'[text~="^(原图|原圖|Full Image)$"][visibleToUser=true]',

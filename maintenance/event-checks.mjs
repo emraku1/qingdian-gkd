@@ -143,11 +143,11 @@ for(const [id,key,source,target] of [[32857934,1,20,151],[33297749,2,14,44]]){
   (c,b,l)=>{l.text=null;b.checkable=false},
   (c,b,l)=>{l.text=null;b.checked=null},
   (c,b,l)=>{l.text=null;b.vid=null},
-  (c,b,l)=>{l.text=null;c.vid=null},
-  (c,b,l)=>{l.text=null;l.vid=null},
+  (c,b,l,nodes)=>{l.text=null;c.vid=null;nodes[target-2].attr.vid=null},
+  (c,b,l,nodes)=>{l.text=null;l.vid=null;nodes[target+3].attr.vid=null},
   (c,b,l)=>{l.text=null;b.visibleToUser=false},
   (c,b,l)=>{l.text=null;c.clickable=false},
-  (c,b,l)=>{l.text=null;c.vid=key===1?'vh3':'vbn'},
+  (c,b,l,nodes)=>{l.text=null;c.vid=key===1?'vh3':'vbn';nodes[target-1].attr.childCount=2},
   (c,b,l)=>{c.desc='发送(1)'},
   (c,b,l)=>{c.text='发送'},
   (c,b,l)=>{l.text='选择'},
@@ -157,6 +157,31 @@ for(const [id,key,source,target] of [[32857934,1,20,151],[33297749,2,14,44]]){
   (c,b,l,nodes)=>{for(const n of nodes)n.attr={name:null,visibleToUser:false,childCount:0}},
   (c,b,l,nodes)=>{nodes.push({id:5000,pid:0,attr:{name:'android.widget.TextView',text:'立即更新',visibleToUser:true}})}
  ])test(edit,null)
+ // A native ID hit alone cannot establish the identity or the check state.
+ const partial=(c,b,l,nodes)=>{
+  for(const n of nodes){n.idQf=n.id===target+1;n.textQf=false}
+  b.name=null
+  c.name=null
+  l.name=null
+  c.vid=null
+  l.vid=null
+  l.text=null
+  l.visibleToUser=false
+ }
+ test(partial,target,source,true)
+ test((c,b,l,nodes)=>{partial(c,b,l,nodes);l.text='原图';l.visibleToUser=true;nodes[target+3].attr.vid=null},target,source,true)
+ for(const edit of [
+  (c,b,l,nodes)=>{nodes[target-2].attr.vid=null},
+  (c,b,l,nodes)=>{nodes[target+3].attr.vid=null},
+  (c,b,l,nodes)=>{nodes[target-1].attr.index=0},
+  (c,b,l)=>{l.text='发送'},
+  (c,b,l)=>{b.checked=true},
+  (c,b,l)=>{b.checked=null},
+  (c,b,l)=>{b.checkable=false},
+  (c,b,l)=>{b.visibleToUser=false},
+  (c,b,l)=>{b.vid=null},
+  (c,b,l)=>{c.clickable=false}
+ ])test((...args)=>{partial(...args);edit(...args)},null,source,true)
  const changeIds=(c,b,l,nodes)=>{for(const n of nodes){n.attr.vid=null;n.attr.id=null;n.textQf=false;n.idQf=false}}
  test(changeIds,target,target)
  test(changeIds,target,source)
