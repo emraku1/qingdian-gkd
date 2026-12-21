@@ -219,8 +219,10 @@ for(const [id,source,target] of [[14538322,38,111],[18135057,112,118],[24989479,
  attr(target).visibleToUser=true
  attr(target-3).desc='语音2秒已播放'
  assert.deepEqual(voiceTargets(nodes),[])
+ // Missing metadata is allowed only for a labelled inline control.
  attr(target-3).desc=null
- assert.deepEqual(voiceTargets(nodes),[])
+ attr(target-2).text=null
+ assert.deepEqual(voiceTargets(nodes),id===24989479?[]:[[1,target]])
 }
 for(const edit of [
  nodes=>{nodes[119].attr.text='发送'},
@@ -238,3 +240,38 @@ const unknownIcon=snap(24989479)
 unknownIcon[129].attr.vid='other'
 assert.deepEqual(voiceTargets(unknownIcon),[])
 console.log('WeChat voice: unread shortcut, long-press menu, unrelated labels, hidden or played messages and vetoes checked')
+
+// Regression: the chat event contains no readable messages, but WeChat can
+// return the shortcut via the independent window text index.
+const chat=snap(18135057)
+chat[115].attr.desc=null
+chat[116].attr.text=null
+for(const n of chat){n.attr.vid=null;n.attr.id=null}
+function fromIndex(nodes){
+ return evaluate(voice,inline,query(nodes,new Map(),0,true))
+}
+assert.equal(fromIndex(chat),118)
+chat[119].textQf=false
+assert.equal(fromIndex(chat),null)
+assert.equal(evaluate(voice,inline,query(chat,new Map(),112)),118)
+chat[119].textQf=true
+for(const edit of [
+ n=>{n[119].attr.text=null},
+ n=>{n[119].attr.visibleToUser=false},
+ n=>{n[117].attr.name='android.widget.TextView'},
+ n=>{n[115].attr.text='转文字'},
+ n=>{n[115].attr.desc='语音3秒已播放'},
+ n=>{n[118].attr.desc='发送'},
+ n=>{n[115].attr.clickable=false}
+]){
+ const copy=structuredClone(chat)
+ edit(copy)
+ assert.deepEqual(voiceTargets(copy),[])
+}
+const standalone=chat.filter(n=>n.id!==119)
+Object.assign(standalone[118].attr,{childCount:0,name:'android.widget.Button',text:'转文字'})
+standalone[118].textQf=true
+assert.equal(fromIndex(standalone),118)
+standalone[118].attr.name='android.widget.EditText'
+assert.equal(fromIndex(standalone),null)
+console.log('Inline conversion: empty window, missing duration, alternate label layouts and wrong targets checked')
