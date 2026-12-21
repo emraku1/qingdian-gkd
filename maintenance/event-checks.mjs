@@ -189,3 +189,52 @@ for(const [id,key,source,target] of [[32857934,1,20,151],[33297749,2,14,44]]){
  test((c,b,l,nodes)=>{changeIds(c,b,l,nodes);c.name='android.widget.LinearLayout';b.name='android.widget.CompoundButton'},target,target)
 }
 console.log('WeChat picker and preview: separate scopes, IDs, unavailable text, state and vetoes checked')
+
+// AIsouler's inline exclusion 18135054 is a real voice menu. It must
+// trigger the menu rule alone, never the adjacent-message shortcut.
+const voice=group(452)
+const inline=voice.rules.find(r=>r.key===1)
+function voiceTargets(nodes){
+ const q=query(nodes)
+ return voice.rules.flatMap(r=>{
+  const target=evaluate(voice,r,q,q)
+  return target==null?[]:[[r.key,target]]
+ })
+}
+for(const [id,target] of [[18135054,27],[25002786,35],[19774491,27]]){
+ const menu=snap(id)
+ assert.deepEqual(voiceTargets(menu),[[0,target]])
+ menu.find(n=>n.attr.text==='听筒播放').attr.text='扬声器播放'
+ assert.deepEqual(voiceTargets(menu),[[0,target]])
+ menu.find(n=>n.attr.text==='扬声器播放').attr.text='复制'
+ assert.deepEqual(voiceTargets(menu),[])
+}
+for(const [id,source,target] of [[14538322,38,111],[18135057,112,118],[24989479,123,129]]){
+ const nodes=snap(id)
+ assert.deepEqual(voiceTargets(nodes),[[1,target]])
+ assert.equal(evaluate(voice,inline,query(nodes,new Map(),source)),target)
+ const attr=i=>nodes.find(n=>n.id===i).attr
+ attr(target).visibleToUser=false
+ assert.deepEqual(voiceTargets(nodes),[])
+ attr(target).visibleToUser=true
+ attr(target-3).desc='语音2秒已播放'
+ assert.deepEqual(voiceTargets(nodes),[])
+ attr(target-3).desc=null
+ assert.deepEqual(voiceTargets(nodes),[])
+}
+for(const edit of [
+ nodes=>{nodes[119].attr.text='发送'},
+ nodes=>{nodes[115].attr.desc=null;nodes[115].attr.text='转文字'},
+ nodes=>{nodes[116].attr.text='123456'},
+ nodes=>{nodes[118].attr.clickable=false},
+ nodes=>{nodes.push({id:9001,pid:0,attr:{name:'android.widget.TextView',visibleToUser:true,text:'立即更新'}})},
+ nodes=>{nodes.push({id:9002,pid:0,attr:{name:'android.widget.TextView',visibleToUser:true,text:'确认支付'}})}
+]){
+ const nodes=snap(18135057)
+ edit(nodes)
+ assert.deepEqual(voiceTargets(nodes),[])
+}
+const unknownIcon=snap(24989479)
+unknownIcon[129].attr.vid='other'
+assert.deepEqual(voiceTargets(unknownIcon),[])
+console.log('WeChat voice: unread shortcut, long-press menu, unrelated labels, hidden or played messages and vetoes checked')
